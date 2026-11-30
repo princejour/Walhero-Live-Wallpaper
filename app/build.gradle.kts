@@ -11,8 +11,8 @@ android {
         applicationId = "com.walhero.livewallpaper"
         minSdk = 23
         targetSdk = 34
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 4
+        versionName = "1.0.3"
     }
 
     signingConfigs {
@@ -43,4 +43,8 @@ android {
 
 kotlin {
     jvmToolchain(17)
+}
+
+dependencies {
+    implementation("com.google.android.gms:play-services-ads:23.6.0")
 }
