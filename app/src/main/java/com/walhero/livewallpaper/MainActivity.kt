@@ -44,6 +44,80 @@ class MainActivity : Activity() {
             setTextColor(Color.rgb(15, 23, 42))
             gravity = Gravity.CENTER
             setPadding(0, 0, 0, dp(10))
+
+import android.app.Activity
+import android.app.WallpaperManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.graphics.Color
+import android.os.Bundle
+import android.provider.Settings
+import android.view.Gravity
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import android.widget.Toast
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdSize
+import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.MobileAds
+
+class MainActivity : Activity() {
+    private lateinit var statusText: TextView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        title = getString(R.string.app_name)
+        MobileAds.initialize(this) {}
+        setContentView(buildScreen())
+        updateStatus()
+    }
+
+    private fun buildScreen(): LinearLayout {
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(Color.rgb(248, 250, 252))
+        }
+        container.addView(
+            buildContent(),
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f)
+        )
+        val adView = AdView(this).apply {
+            setAdSize(AdSize.BANNER)
+            adUnitId = AD_UNIT_ID
+        }
+        container.addView(
+            adView,
+            LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { gravity = Gravity.CENTER_HORIZONTAL }
+        )
+        adView.loadAd(AdRequest.Builder().build())
+        return container
+    }
+
+    private fun buildContent(): ScrollView {
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(dp(22), dp(36), dp(22), dp(36))
+            setBackgroundColor(Color.rgb(248, 250, 252))
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+        }
+
+        val title = TextView(this).apply {
+            text = "Walhero Live Wallpaper"
+            textSize = 26f
+            setTextColor(Color.rgb(15, 23, 42))
+            gravity = Gravity.CENTER
+            setPadding(0, 0, 0, dp(10))
         }
 
         val subtitle = TextView(this).apply {
@@ -171,6 +245,7 @@ class MainActivity : Activity() {
 
     companion object {
         private const val REQUEST_VIDEO = 2101
+        private const val AD_UNIT_ID = "ca-app-pub-2807969310197931/5118251844"
         const val PREFS_NAME = "walhero_live_wallpaper_prefs"
         const val KEY_VIDEO_URI = "video_uri"
 
